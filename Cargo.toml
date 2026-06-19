@@ -1,0 +1,17 @@
+[package]
+name = "diff-pager"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "diff-pager"
+path = "src/main.rs"
+
+[dependencies]
+ratatui = "0.29"
+crossterm = "0.28"
+
+# use-dev-tty 用 poll(2) 代替 kqueue/epoll，解决 macOS 上管道输入时的初始化失败
+# Windows 自带 Console API，不需要也不能启用此特性
+[target.'cfg(unix)'.dependencies]
+crossterm = { version = "0.28", features = ["use-dev-tty"] }
